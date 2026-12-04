@@ -1,0 +1,5 @@
+# Generated
+dist
+package-lock.json
+# One topic per line on purpose
+src/data/topics.ts
