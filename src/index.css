@@ -1,4 +1,7 @@
 @import 'tailwindcss';
+/* Words in the docs are not class names. */
+@source not "../README.md";
+@source not "../docs";
 
 @layer base {
   :root {
