@@ -219,11 +219,7 @@ export const MainBowl: React.FC<MainBowlProps> = ({
       {/* Tiny mono counts under main bowl */}
       <div className="mt-2.5 flex items-center justify-center gap-2 font-mono-chit text-[11px] sm:text-[12px] text-[var(--ink-color)]">
         <span className="opacity-80">{remainingCount} left</span>
-        {todayDoneCount >= 1 && (
-          <span className="opacity-75">
-            • {todayDoneCount} today
-          </span>
-        )}
+        {todayDoneCount >= 1 && <span className="opacity-75">• {todayDoneCount} today</span>}
       </div>
     </div>
   );

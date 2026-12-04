@@ -74,8 +74,18 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
   const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
 
   const monthNames = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
   ];
 
   const daysArray: (number | null)[] = [];
@@ -218,8 +228,8 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
                 {completedDayItems.length > 0
                   ? `${completedDayItems.length} completed`
                   : dayItems.some((i) => !i.doneAt)
-                  ? 'In progress'
-                  : 'No chits'}
+                    ? 'In progress'
+                    : 'No chits'}
               </span>
             </div>
 
@@ -245,9 +255,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 min-w-0 flex-1">
                           <span className="font-mono-chit text-[10px] opacity-60 shrink-0">
-                            {isDone && record.doneAt
-                              ? formatTime(record.doneAt)
-                              : 'pulled'}
+                            {isDone && record.doneAt ? formatTime(record.doneAt) : 'pulled'}
                           </span>
                           <span
                             className={`font-mono-chit text-[12px] truncate ${

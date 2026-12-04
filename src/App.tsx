@@ -280,9 +280,7 @@ export default function App() {
     }
   };
 
-  const activeTopic = activeTopicId
-    ? topics.find((t) => t.id === activeTopicId) || null
-    : null;
+  const activeTopic = activeTopicId ? topics.find((t) => t.id === activeTopicId) || null : null;
 
   return (
     <div className="relative w-screen h-[100dvh] max-h-[100dvh] overflow-hidden flex flex-col justify-between bg-[var(--bg-color)] text-[var(--ink-color)] select-none">
@@ -293,11 +291,43 @@ export default function App() {
       >
         <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
           {/* Registration cross mark */}
-          <line x1="8" y1="2" x2="8" y2="14" stroke="var(--ink-color)" strokeWidth="1.2" strokeLinecap="round" />
-          <line x1="2" y1="8" x2="14" y2="8" stroke="var(--ink-color)" strokeWidth="1.2" strokeLinecap="round" />
+          <line
+            x1="8"
+            y1="2"
+            x2="8"
+            y2="14"
+            stroke="var(--ink-color)"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          />
+          <line
+            x1="2"
+            y1="8"
+            x2="14"
+            y2="8"
+            stroke="var(--ink-color)"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          />
           {/* Faint dashed drafting line */}
-          <line x1="8" y1="8" x2="36" y2="8" stroke="var(--ink-color)" strokeWidth="1" strokeDasharray="2 3" />
-          <line x1="8" y1="8" x2="8" y2="36" stroke="var(--ink-color)" strokeWidth="1" strokeDasharray="2 3" />
+          <line
+            x1="8"
+            y1="8"
+            x2="36"
+            y2="8"
+            stroke="var(--ink-color)"
+            strokeWidth="1"
+            strokeDasharray="2 3"
+          />
+          <line
+            x1="8"
+            y1="8"
+            x2="8"
+            y2="36"
+            stroke="var(--ink-color)"
+            strokeWidth="1"
+            strokeDasharray="2 3"
+          />
         </svg>
       </div>
 
@@ -307,8 +337,24 @@ export default function App() {
         className="pointer-events-none absolute bottom-2 left-2 z-10 opacity-35 hidden sm:block"
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <line x1="8" y1="2" x2="8" y2="14" stroke="var(--ink-color)" strokeWidth="1.2" strokeLinecap="round" />
-          <line x1="2" y1="8" x2="14" y2="8" stroke="var(--ink-color)" strokeWidth="1.2" strokeLinecap="round" />
+          <line
+            x1="8"
+            y1="2"
+            x2="8"
+            y2="14"
+            stroke="var(--ink-color)"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          />
+          <line
+            x1="2"
+            y1="8"
+            x2="14"
+            y2="8"
+            stroke="var(--ink-color)"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          />
         </svg>
       </div>
 
@@ -326,9 +372,7 @@ export default function App() {
              base sitting ~8% above bottom edge. Chit sits in upper area. */}
       <div className="relative flex-1 w-full h-full min-h-0 overflow-hidden">
         {/* Main Bowl: positioned lower so base sits ~8% above screen bottom */}
-        <div
-          className="absolute inset-x-0 bottom-[8%] flex flex-col items-center justify-end pointer-events-none transition-all duration-300 z-10"
-        >
+        <div className="absolute inset-x-0 bottom-[8%] flex flex-col items-center justify-end pointer-events-none transition-all duration-300 z-10">
           <div className="pointer-events-auto">
             <MainBowl
               remainingCount={remainingTopics.length}
