@@ -8,14 +8,10 @@ interface ActiveChitProps {
   onAnimationEnd?: () => void;
 }
 
-export const ActiveChit: React.FC<ActiveChitProps> = ({
-  topic,
-  isInitialLoadOpen,
-  onMarkDone,
-}) => {
+export const ActiveChit: React.FC<ActiveChitProps> = ({ topic, isInitialLoadOpen, onMarkDone }) => {
   // Animation phase: 'pulling' (1.6s) -> 'open' -> 'folding-away' (0.7s)
   const [phase, setPhase] = useState<'pulling' | 'open' | 'folding-away'>(
-    isInitialLoadOpen ? 'open' : 'pulling'
+    isInitialLoadOpen ? 'open' : 'pulling',
   );
 
   // Timer states (60 seconds)
@@ -24,8 +20,7 @@ export const ActiveChit: React.FC<ActiveChitProps> = ({
 
   // Check prefers-reduced-motion
   const prefersReducedMotion =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   useEffect(() => {
     if (phase === 'pulling') {
@@ -162,8 +157,8 @@ export const ActiveChit: React.FC<ActiveChitProps> = ({
                 timerActive
                   ? 'Pause 1 minute timer'
                   : secondsLeft === 60
-                  ? 'Start 1 minute speech timer'
-                  : 'Resume 1 minute speech timer'
+                    ? 'Start 1 minute speech timer'
+                    : 'Resume 1 minute speech timer'
               }
               className="flex-1 h-9 py-1.5 px-3 rounded-lg border-2 border-[var(--ink-color)] bg-[var(--bg-color)] text-[var(--ink-color)] font-mono-chit text-[12px] font-medium flex items-center justify-center gap-2 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-blue)] active:scale-95 transition-transform"
             >
@@ -194,9 +189,7 @@ export const ActiveChit: React.FC<ActiveChitProps> = ({
                 </svg>
               </div>
               <span>
-                {timerActive || secondsLeft < 60
-                  ? formatTime(secondsLeft)
-                  : 'Start 1:00'}
+                {timerActive || secondsLeft < 60 ? formatTime(secondsLeft) : 'Start 1:00'}
               </span>
             </button>
 

@@ -144,9 +144,7 @@ export const CurriculumModal: React.FC<CurriculumModalProps> = ({
         {/* Scrollable Units List */}
         <div className="p-4 overflow-y-auto custom-scrollbar flex-1 flex flex-col gap-6">
           {Object.entries(unitsMap).map(([unitName, unitTopics]) => {
-            const unitDoneCount = unitTopics.filter((t) =>
-              completedTopicIds.has(t.id)
-            ).length;
+            const unitDoneCount = unitTopics.filter((t) => completedTopicIds.has(t.id)).length;
 
             return (
               <div key={unitName} className="flex flex-col gap-2">

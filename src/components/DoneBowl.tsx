@@ -22,22 +22,16 @@ const DONE_CHITS = [
   { id: 12, x: 78, y: 5, w: 22, h: 40, rot: 18, fold: 13 },
 ];
 
-export const DoneBowl: React.FC<DoneBowlProps> = ({
-  doneCount,
-  totalCount,
-  isSettling,
-}) => {
+export const DoneBowl: React.FC<DoneBowlProps> = ({ doneCount, totalCount, isSettling }) => {
   const safeTotal = Math.max(1, totalCount);
   const ratio = Math.min(1, Math.max(0, doneCount / safeTotal));
-  
+
   // Calculate how many chits are visible in the done bowl (0 when empty, up to 12 when full)
   const visibleCount = doneCount === 0 ? 0 : Math.max(1, Math.ceil(ratio * DONE_CHITS.length));
 
   return (
     <div
-      className={`flex flex-col items-center select-none ${
-        isSettling ? 'animate-settle' : ''
-      }`}
+      className={`flex flex-col items-center select-none ${isSettling ? 'animate-settle' : ''}`}
       style={{ width: 'min(38vw, 150px)' }}
     >
       <div className="relative w-full h-[85px] flex items-center justify-center">
